@@ -30,6 +30,9 @@ mod tr;
 #[allow(dead_code)]
 #[path = "src/l10n/vi.rs"]
 mod vi;
+#[allow(dead_code)]
+#[path = "src/l10n/pt_br.rs"]
+mod pt_br;
 
 fn main() {
     // `cfg(mobile)`: a phone or tablet build (iOS, Android), for what both have in common.
@@ -64,7 +67,7 @@ fn main() {
     if web { guides_bundle(words, &pictures); }
     embed("assets", "assets.rs", &skip, late, pictures);
     println!("cargo:rerun-if-changed=src/l10n");
-    if web { languages(&[("zh-TW", zh_tw::STRINGS), ("ja", ja::STRINGS), ("ko", ko::STRINGS), ("fr", fr::STRINGS), ("es", es::STRINGS), ("ar", ar::STRINGS), ("tr", tr::STRINGS), ("vi", vi::STRINGS)]); }
+    if web { languages(&[("zh-TW", zh_tw::STRINGS), ("ja", ja::STRINGS), ("ko", ko::STRINGS), ("fr", fr::STRINGS), ("es", es::STRINGS), ("ar", ar::STRINGS), ("tr", tr::STRINGS), ("vi", vi::STRINGS), ("pt-BR", pt_br::STRINGS)]); }
     // rc.exe comes with the MSVC toolchain; the windows-gnu target is only type-checked (CI's quick job), never shipped.
     if std::env::var("CARGO_CFG_TARGET_OS").as_deref() == Ok("windows") && std::env::var("CARGO_CFG_TARGET_ENV").as_deref() == Ok("msvc") { windows_resources(); }
 }

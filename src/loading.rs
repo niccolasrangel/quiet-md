@@ -231,7 +231,7 @@ const TEXTS: [&str; 5] = ["马上就好…", "正在载入文档库", "正在载
 /// 3,214 with the language's thousands mark.
 pub fn grouped(n: usize) -> String {
     use crate::settings::Lang;
-    let mark = match crate::settings::lang() { Lang::Fr => "\u{202f}", Lang::Es => ".", _ => "," };
+    let mark = match crate::settings::lang() { Lang::Fr => "\u{202f}", Lang::Es | Lang::PtBr => ".", _ => "," };
     let s = n.to_string();
     let mut out = String::new();
     for (i, c) in s.chars().enumerate() {
